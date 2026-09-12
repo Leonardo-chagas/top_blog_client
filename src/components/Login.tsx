@@ -24,12 +24,14 @@ function Login({addToken, addUsername}:LoginProps){
 
     async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>){
         event.preventDefault();
-        axios.post<TokenData>(apiUrl + 'login', {
+        axios.post(apiUrl + 'login', {
             username: username,
             password: password
-        }).then(
+        }, {
+        withCredentials: true
+      }).then(
             response => {
-                const apiInfo = response.data;
+                const apiInfo: TokenData = JSON.parse(response.data);
                 console.log('Success: ', response.data)
                 addToken(apiInfo.token);
                 addUsername(username);

@@ -34,6 +34,11 @@ export interface TokenData {
   userId: string
 }
 
+export interface RefreshData {
+  message: string,
+  token: string
+}
+
 // Define the main API response wrapper
 export interface ApiResponse<T> {
   data: T;

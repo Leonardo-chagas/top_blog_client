@@ -2,8 +2,9 @@ import { useParams } from "react-router";
 import { useEffect, useState } from "react";
 import CategoriesNav from "./CategoriesNav";
 import Comments from "./Comments";
-import axios from "axios";
-import type { CategoryData, PostData, CommentData } from "../types";
+import axios, { type AxiosInstance, type AxiosResponse } from "axios";
+import createAuthRefresh from "axios-auth-refresh";
+import type { CategoryData, PostData, CommentData, TokenData, RefreshData } from "../types";
 
 type PostProps = {
     username: string,
@@ -20,6 +21,32 @@ function Post({username, addToken, accessToken}:PostProps){
     const {id} = useParams();
     const apiUrl = import.meta.env.VITE_API_URL
     const user = username
+
+    const apiClient:AxiosInstance = axios.create({
+        baseURL: apiUrl,
+        headers: { 'Content-Type': 'application/json' }
+    })
+
+    const authRefreshLogic = async (failedRequest: any):Promise<AxiosResponse> => {
+        try{
+            const response = await axios.get(apiUrl + 'refresh', {
+        withCredentials: true
+      })
+            const apiInfo: RefreshData = JSON.parse(response.data)
+            addToken(apiInfo.token)
+            accessToken = apiInfo.token
+            failedRequest.response.config.headers.Authorization = `Bearer ${accessToken}`;
+            console.log('refreshed token');
+            return Promise.resolve(response);
+        } catch(error){
+            console.log(error);
+            return Promise.reject(error);
+        }
+    }
+
+    createAuthRefresh(apiClient, authRefreshLogic, {
+        statusCodes: [401],
+    })
 
     useEffect(() => {
         Promise.all([
@@ -69,8 +96,7 @@ function Post({username, addToken, accessToken}:PostProps){
 
     async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
-        console.log(accessToken);
-        await axios.post(apiUrl + "comments/" + id?.toString() + '/' + localStorage.getItem('userId'), {
+        await apiClient.post("comments/" + id?.toString() + '/' + localStorage.getItem('userId'), {
             text: text,
             username: localStorage.getItem('username')
         }, {
@@ -82,7 +108,26 @@ function Post({username, addToken, accessToken}:PostProps){
                 console.log('success: ', response.data);
                 setText('');
             }
-        )
+        ).catch(async error => {
+            console.log(error);
+            //if(axios.isAxiosError(error)){
+            //    const config = error.config;
+            //    if(error.response?.status == 401 && error.response?.data == 'Unauthorized'){
+            //        await axios.get<TokenData>(apiUrl + 'refresh').then(
+            //        response => {
+            //        const apiInfo = response.data;
+            //        console.log('Success: ', response.data)
+            //        addToken(apiInfo.token)
+            //        accessToken = apiInfo.token;
+
+            //        config!.headers.Authorization = `Bearer ${accessToken}`;
+                    
+            //        }
+            //    ).catch(error => {
+            //        console.log(error);
+            //    })
+             //   }
+        })
     }
 
     return(

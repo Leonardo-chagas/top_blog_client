@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { createBrowserRouter, RouterProvider } from 'react-router'
 import axios from 'axios'
 import Home from './components/Home.tsx'
@@ -6,10 +6,30 @@ import Login from './components/Login.tsx'
 import Signup from './components/Signup.tsx'
 import PostSelection from './components/PostSelection.tsx'
 import Post from './components/Post.tsx'
+import type { RefreshData } from './types.ts'
 
 function App() {
   const [accessToken, setAccessToken] = useState<string>('');
   const [username, setUsername] = useState<string>('');
+  const apiUrl = import.meta.env.VITE_API_URL;
+
+  useEffect(() => {
+    if(accessToken == ''){
+      axios.get(apiUrl + 'refresh', {
+        withCredentials: true
+      }).then(
+        response => {
+          const apiInfo: RefreshData = JSON.parse(response.data);
+          //console.log('Success: ', response.data)
+          console.log(apiInfo.token);
+          addToken(apiInfo.token)
+          setUsername(localStorage.getItem('username')!);
+        }
+      ).catch(error => {
+        console.log(error);
+      })
+    }
+  }, []);
 
   const addToken = (token:string) => {
     setAccessToken(token);
