@@ -1,6 +1,6 @@
 import { useParams, useNavigate } from "react-router";
 import { useEffect, useState } from "react";
-import CategoriesNav from "./CategoriesNav";
+import Header from "./Header";
 import axios from "axios";
 import type { PostData, CategoryData } from "../types";
 
@@ -56,7 +56,7 @@ function PostSelection({username}:PostSelectionProps){
 
     return(
         <div>
-            <CategoriesNav categories={categories}/>
+            <Header categories={categories}/>
             {
             posts.map((post, index) => (
                 <div onClick={() => selectPost(post.id.toString())}>

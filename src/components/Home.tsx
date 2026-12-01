@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-import CategoriesNav from "./CategoriesNav";
 import Header from "./Header";
 import type { CategoryData } from "../types";
+import '../css/styles.css'
 
 type HomeProps = {
     username: string
@@ -35,10 +35,9 @@ function Home({username}:HomeProps){
     }, [])
 
     return(
-        <div>
-            <Header/>
-            <CategoriesNav categories={categories}/>
-            <main>
+        <div className="">
+            <Header categories={categories}/>
+            <main className=" font-bold text-2xl">
                 <h2>Aplicação de blog</h2>
                 <p>Bem vindo a aplicação de blog</p>
             </main>

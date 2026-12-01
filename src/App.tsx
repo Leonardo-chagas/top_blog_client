@@ -6,6 +6,7 @@ import Login from './components/Login.tsx'
 import Signup from './components/Signup.tsx'
 import PostSelection from './components/PostSelection.tsx'
 import Post from './components/Post.tsx'
+import './css/styles.css'
 import type { RefreshData } from './types.ts'
 
 function App() {
@@ -65,9 +66,9 @@ function App() {
   ])
 
   return (
-    <>
+    <body className='min-h-screen bg-slate-50'>
       <RouterProvider router={router} />
-    </>
+    </body>
   )
 }
 

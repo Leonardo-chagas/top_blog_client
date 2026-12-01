@@ -1,6 +1,6 @@
 import { useParams } from "react-router";
 import { useEffect, useState } from "react";
-import CategoriesNav from "./CategoriesNav";
+import Header from "./Header";
 import Comments from "./Comments";
 import axios, { type AxiosInstance, type AxiosResponse } from "axios";
 import createAuthRefresh from "axios-auth-refresh";
@@ -132,7 +132,7 @@ function Post({username, addToken, accessToken}:PostProps){
 
     return(
         <div>
-            <CategoriesNav categories={categories}/>
+            <Header categories={categories}/>
             <div>
                 <h1>{post?.title}</h1>
                 <p>{post?.text}</p>
