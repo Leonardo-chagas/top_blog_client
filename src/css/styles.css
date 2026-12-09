@@ -1,1 +1,5 @@
-@import "tailwindcss"
+@import "tailwindcss";
+
+@theme {
+    --text-small: 0.6rem;
+}
