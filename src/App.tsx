@@ -66,7 +66,7 @@ function App() {
   ])
 
   return (
-    <div className='min-h-screen bg-slate-50'>
+    <div className='min-h-screen bg-linear-to-t from-slate-50 to-purple-300 font-mono'>
       <RouterProvider router={router} />
     </div>
   )
