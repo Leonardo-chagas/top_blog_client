@@ -16,7 +16,7 @@ function Post({username, addToken, accessToken}:PostProps){
     const [categories, setCategories] = useState<CategoryData[]>([]);
     const [post, setPost] = useState<PostData>();
     const [comments, setComments] = useState<CommentData[]>([]);
-    const [showForm, setShowForm] = useState(false);
+    const [showForm, setShowForm] = useState(true);
     const [text, setText] = useState('');
     const {id} = useParams();
     const apiUrl = import.meta.env.VITE_API_URL
@@ -133,17 +133,18 @@ function Post({username, addToken, accessToken}:PostProps){
     return(
         <div>
             <Header categories={categories}/>
-            <div>
+            <div className="flex flex-col gap-2 bg-slate-50 rounded-md mx-20 py-2 min-h-screen">
                 <h1>{post?.title}</h1>
                 <p>{post?.text}</p>
-            </div>
+            
             {showForm ? 
-            <form onSubmit={handleSubmit}>
-                <textarea value={text} onChange={onTextChange}></textarea>
-                <button type="submit">Post Comment</button>
+            <form onSubmit={handleSubmit} className="flex flex-col bg-purple-500 p-3 justify-center items-center gap-2">
+                <textarea value={text} onChange={onTextChange} className="bg-white max-w-2xl rounded-md"></textarea>
+                <button type="submit" className="bg-slate-50 px-2 rounded-md hover:bg-amber-300 hover:cursor-pointer text-black">Post Comment</button>
             </form> :
             <button onClick={() => setShowForm(true)}>Comment</button>}
             <Comments comments={comments}/>
+            </div>
         </div>
     );
 }

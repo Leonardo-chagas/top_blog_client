@@ -37,7 +37,7 @@ function Home({username}:HomeProps){
     return(
         <div className="">
             <Header categories={categories}/>
-            <main className=" font-bold text-2xl">
+            <main className=" font-bold text-2xl bg-slate-50 rounded-md mx-20 py-2 min-h-screen">
                 <h2>Aplicação de blog</h2>
                 <p>Bem vindo a aplicação de blog</p>
             </main>
