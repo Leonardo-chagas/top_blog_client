@@ -32,7 +32,8 @@ function Login({addToken, addUsername}:LoginProps){
         withCredentials: true
       }).then(
             response => {
-                const apiInfo: TokenData = JSON.parse(response.data);
+                //const apiInfo: TokenData = JSON.parse(response.data);
+                const apiInfo = response.data;
                 console.log('Success: ', response.data)
                 addToken(apiInfo.token);
                 addUsername(username);

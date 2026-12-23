@@ -9,10 +9,11 @@ import type { CategoryData, PostData, CommentData, TokenData, RefreshData } from
 type PostProps = {
     username: string,
     addToken: (token:string)=>void,
-    accessToken: string
+    accessToken: string,
+    removeUser: ()=>void
 }
 
-function Post({username, addToken, accessToken}:PostProps){
+function Post({username, addToken, accessToken, removeUser}:PostProps){
     const [categories, setCategories] = useState<CategoryData[]>([]);
     const [post, setPost] = useState<PostData>();
     const [comments, setComments] = useState<CommentData[]>([]);
@@ -132,7 +133,7 @@ function Post({username, addToken, accessToken}:PostProps){
 
     return(
         <div>
-            <Header categories={categories}/>
+            <Header categories={categories} username={username} accessToken={accessToken} removeUser={removeUser}/>
             <div className="flex flex-col gap-2 bg-slate-50 rounded-md mx-20 py-2 min-h-screen">
                 <h1>{post?.title}</h1>
                 <p>{post?.text}</p>

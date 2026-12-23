@@ -42,10 +42,15 @@ function App() {
     setUsername(username);
   }
 
+  const removeUser = () => {
+    setAccessToken("");
+    setUsername("");
+  }
+
   const router = createBrowserRouter([
     {
       path: '/',
-      element: <Home username={username}/>
+      element: <Home username={username} accessToken={accessToken} removeUser={removeUser}/>
     },
     {
       path: 'login',
@@ -57,11 +62,11 @@ function App() {
     },
     {
       path: 'category/:id',
-      element: <PostSelection username={username}/>
+      element: <PostSelection username={username} accessToken={accessToken} removeUser={removeUser}/>
     },
     {
       path: 'post/:id',
-      element: <Post username={username} addToken={() => addToken} accessToken={accessToken}/>
+      element: <Post username={username} addToken={() => addToken} accessToken={accessToken} removeUser={removeUser}/>
     },
   ])
 

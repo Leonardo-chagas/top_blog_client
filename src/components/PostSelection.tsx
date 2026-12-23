@@ -5,10 +5,12 @@ import axios from "axios";
 import type { PostData, CategoryData } from "../types";
 
 type PostSelectionProps = {
-    username: string
+    username: string,
+    accessToken: string,
+    removeUser: ()=>void
 }
 
-function PostSelection({username}:PostSelectionProps){
+function PostSelection({username, accessToken, removeUser}:PostSelectionProps){
     const [posts, setPosts] = useState<PostData[]>([]);
     const [postsToShow, setPostsToShow] = useState<PostData[]>([]);
     const [categories, setCategories] = useState<CategoryData[]>([]);
@@ -74,7 +76,7 @@ function PostSelection({username}:PostSelectionProps){
 
     return(
         <main>
-            <Header categories={categories}/>
+            <Header categories={categories} username={username} accessToken={accessToken} removeUser={removeUser}/>
             <div className="flex flex-col gap-2 bg-slate-50 rounded-md mx-20 py-2 min-h-screen">
                 <div className="flex justify-start gap-1 mx-2">{result}</div>
                 {
